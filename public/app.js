@@ -86,17 +86,34 @@ function ritaScen(w, h, bil) {
     ctx.fillStyle = bla;
     ctx.beginPath(); ctx.arc(cx - 1.2 * s, cy + 2.4 * s, 0.45 * s, 0, Math.PI * 2); ctx.fill();
   } else if (bil === 'handslag') {
-    /* två armar som möts i ett handslag */
-    ctx.strokeStyle = '#E8C9A8'; ctx.lineWidth = s * 1.1;
-    ctx.beginPath(); ctx.moveTo(cx - 5.6 * s, cy + 1.4 * s); ctx.lineTo(cx - 0.6 * s, cy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 5.6 * s, cy - 1.4 * s); ctx.lineTo(cx + 0.6 * s, cy); ctx.stroke();
-    ctx.strokeStyle = '#4E6E8E'; ctx.lineWidth = s * 0.9;
-    ctx.beginPath(); ctx.moveTo(cx - 6.4 * s, cy + 1.8 * s); ctx.lineTo(cx - 4.6 * s, cy + 1.4 * s); ctx.stroke();
-    ctx.strokeStyle = '#7A6A52';
-    ctx.beginPath(); ctx.moveTo(cx + 6.4 * s, cy - 1.8 * s); ctx.lineTo(cx + 4.6 * s, cy - 1.4 * s); ctx.stroke();
-    ctx.fillStyle = '#E8C9A8';
-    ctx.beginPath(); ctx.ellipse(cx, cy, 1.3 * s, 1.0 * s, 0.1, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#C79C74'; ctx.lineWidth = s * 0.1; ctx.stroke();
+    /* a handshake: two sleeves from the sides and two clasped hands in the middle */
+    const hud = '#E8C9A8', kant = '#C79C74';
+    // sleeves
+    ctx.fillStyle = '#4E6E8E';
+    ctx.beginPath(); ctx.roundRect(cx - 7 * s, cy - 0.2 * s, 3.6 * s, 2.4 * s, 0.5 * s); ctx.fill();
+    ctx.fillStyle = '#7A6A52';
+    ctx.beginPath(); ctx.roundRect(cx + 3.4 * s, cy - 1.6 * s, 3.6 * s, 2.4 * s, 0.5 * s); ctx.fill();
+    // forearms
+    ctx.fillStyle = hud;
+    ctx.beginPath(); ctx.roundRect(cx - 3.8 * s, cy + 0.1 * s, 2.6 * s, 1.8 * s, 0.6 * s); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx + 1.2 * s, cy - 1.3 * s, 2.6 * s, 1.8 * s, 0.6 * s); ctx.fill();
+    // the right person's hand underneath, palm towards us
+    ctx.beginPath(); ctx.roundRect(cx - 1.4 * s, cy - 1.4 * s, 3.2 * s, 2.6 * s, 1.0 * s); ctx.fill();
+    ctx.strokeStyle = kant; ctx.lineWidth = Math.max(1.5, s * 0.14); ctx.stroke();
+    // the left person's hand on top, fingers wrapped over the other hand
+    ctx.fillStyle = hud;
+    ctx.beginPath(); ctx.roundRect(cx - 2.0 * s, cy - 0.6 * s, 3.0 * s, 2.5 * s, 1.0 * s); ctx.fill();
+    ctx.stroke();
+    // finger lines
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 3; k += 1) {
+      const fx = cx - 0.2 * s + k * 0.55 * s;
+      ctx.beginPath(); ctx.moveTo(fx, cy - 0.3 * s); ctx.lineTo(fx, cy + 1.0 * s); ctx.stroke();
+    }
+    // thumb over the top
+    ctx.fillStyle = hud;
+    ctx.beginPath(); ctx.ellipse(cx - 0.4 * s, cy - 0.9 * s, 1.3 * s, 0.5 * s, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.stroke();
   } else if (bil === 'familj') {
     /* barnbidrag: två vuxna och ett barn, mynt ovanför */
     person(cx - 2.2 * s, cy + 0.4 * s, 1.25, '#4E6E8E');
@@ -110,16 +127,12 @@ function ritaScen(w, h, bil) {
     ctx.fillStyle = '#CFC6B9';
     ctx.fillRect(cx - 5.4 * s, cy + 4.2 * s, 10.8 * s, 0.5 * s);
   } else if (bil === 'vard') {
-    /* sjukförsäkring: vitt kors på röd sköld och ett hjärta */
-    ctx.fillStyle = rod;
-    ctx.beginPath();
-    ctx.moveTo(cx - 2.8 * s, cy - 3.2 * s); ctx.lineTo(cx + 2.8 * s, cy - 3.2 * s);
-    ctx.lineTo(cx + 2.8 * s, cy + 0.4 * s);
-    ctx.quadraticCurveTo(cx, cy + 4.4 * s, cx - 2.8 * s, cy + 0.4 * s);
-    ctx.closePath(); ctx.fill();
+    /* sjukförsäkring: a green health cross (a red shield with a white cross read as Switzerland) */
+    ctx.fillStyle = '#3E8E5E';
+    ctx.beginPath(); ctx.roundRect(cx - 3.0 * s, cy - 3.0 * s, 6.0 * s, 6.0 * s, 1.2 * s); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.fillRect(cx - 0.55 * s, cy - 2.4 * s, 1.1 * s, 4.0 * s);
-    ctx.fillRect(cx - 2.0 * s, cy - 0.95 * s, 4.0 * s, 1.1 * s);
+    ctx.beginPath(); ctx.roundRect(cx - 0.8 * s, cy - 2.2 * s, 1.6 * s, 4.4 * s, 0.3 * s); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx - 2.2 * s, cy - 0.8 * s, 4.4 * s, 1.6 * s, 0.3 * s); ctx.fill();
   } else if (bil === 'talare') {
     /* talare vid pulpet, med banderoll bakom */
     ctx.fillStyle = '#B3352C';
@@ -224,8 +237,8 @@ function blanda(alts) {
     const j = Math.floor(Math.random() * (i + 1));
     const t = a[i]; a[i] = a[j]; a[j] = t;
   }
-  const first = alts.findIndex(function (x) { return x.ratt; });
-  if (a[0] && a[0].ratt && first === 0 && a[1] && !a[1].ratt) a.push(a.shift());
+  /* a plain shuffle: the old rule moved a right answer away from the first place,
+     so where it is listed first the first button was never right */
   return a;
 }
 
@@ -251,7 +264,12 @@ function byggSvar() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = tid ? 'svarKnapp tidKnapp' : 'svarKnapp';
-    b.textContent = alt.t;
+    if (tid && alt.kort) {
+      /* the short label (20-tal) on a phone, where 1920-talet broke over two lines */
+      b.innerHTML = '<span class="lang"></span><span class="kort"></span>';
+      b.querySelector('.lang').textContent = alt.t;
+      b.querySelector('.kort').textContent = alt.kort;
+    } else b.textContent = alt.t;
     b.setAttribute('aria-label', 'Svar ' + alt.t);
     b.dataset.idx = String(idx);
     b.addEventListener('click', function () { svara(idx); });
@@ -281,9 +299,12 @@ function startaNiva(nr, tyst) {
   skicka('level', nr + 1);
   $('#nivaKnapp').textContent = niva().namn;
   $('#ruta').hidden = true;
+  /* a level played again counts from zero, so the total never passes the maximum */
+  S.stjarnor[nr] = 0;
   $('#stjarnText').textContent = S.stjarnor[nr];
-  startaBild(tyst);
-  if (!tyst) tala(niva().intro);
+  startaBild(true);
+  /* the level's intro first, then its first question */
+  if (!tyst) { tala(niva().intro); tala(D.fraga(uppgift(), niva())); }
 }
 
 function svara(idx) {
@@ -363,9 +384,9 @@ function starta() {
   $('#startskarm').hidden = true;
   $('#hud').hidden = false;
   $('#spel').hidden = false;
+  tala(D.FRASER.start);
   startaNiva(0);
   layout();
-  tala(D.FRASER.start);
   skicka('round_start');
 }
 

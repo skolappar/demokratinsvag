@@ -104,3 +104,11 @@ h1{font-size:2rem;margin:.2rem 0 .4rem;letter-spacing:.5px}
 
 /* åk 7–9: no Kotten figure */
 #kotte,#rutaKotte,#startkotte{display:none !important}
+
+/* timeline buttons: the short label on narrow screens */
+.tidKnapp .kort{display:none}
+@media (max-width:560px){
+  .tidKnapp .lang{display:none}
+  .tidKnapp .kort{display:inline}
+  #svar.tid .svarKnapp{padding:4px 1px;font-size:.8rem}
+}
